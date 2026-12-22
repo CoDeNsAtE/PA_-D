@@ -1,0 +1,45 @@
+# ============================================================================
+#  ssh_config.template — 复制为 ssh_config 并替换 @KIT@ 为当前目录绝对路径
+#  注：virtuoso-bridge 直接按 IP 连接，因此必须保留 172.16.108.251 / .252 裸 IP 块
+# ============================================================================
+Host 172.16.108.252
+  User yjs26216899
+  IdentityFile @KIT@/keys/id_ed25519
+  IdentitiesOnly yes
+  UserKnownHostsFile @KIT@/known_hosts
+  StrictHostKeyChecking accept-new
+  ServerAliveInterval 30
+  ServerAliveCountMax 3
+  ConnectTimeout 20
+
+Host 172.16.108.251
+  User yjs26216899
+  IdentityFile @KIT@/keys/id_ed25519
+  IdentitiesOnly yes
+  UserKnownHostsFile @KIT@/known_hosts
+  StrictHostKeyChecking accept-new
+  ServerAliveInterval 30
+  ServerAliveCountMax 3
+  ConnectTimeout 20
+
+Host vb-252 mst003
+  HostName 172.16.108.252
+  User yjs26216899
+  IdentityFile @KIT@/keys/id_ed25519
+  IdentitiesOnly yes
+  UserKnownHostsFile @KIT@/known_hosts
+  StrictHostKeyChecking accept-new
+  ServerAliveInterval 30
+  ServerAliveCountMax 3
+  ConnectTimeout 20
+
+Host vb-251 mst002
+  HostName 172.16.108.251
+  User yjs26216899
+  IdentityFile @KIT@/keys/id_ed25519
+  IdentitiesOnly yes
+  UserKnownHostsFile @KIT@/known_hosts
+  StrictHostKeyChecking accept-new
+  ServerAliveInterval 30
+  ServerAliveCountMax 3
+  ConnectTimeout 20

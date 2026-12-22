@@ -1,0 +1,57 @@
+# ============================================================
+# PA_-D (.gitignore) — 严禁提交密钥、密码、本地环境与大体积临时文件
+# ============================================================
+
+# 凭证、私钥与本地服务器配置（绝不入库）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_ed25519
+id_ed25519.pub
+id_rsa
+id_rsa.pub
+known_hosts
+known_hosts.old
+ssh_config
+!ssh_config.template
+tools/virtuoso-tunnel/keys/
+tools/virtuoso-tunnel/.ssh/
+tools/virtuoso-tunnel/vbhome/
+tools/virtuoso-tunnel/vb-repo/
+tools/virtuoso-tunnel/.venv/
+tools/virtuoso-tunnel/tunnel_*.txt
+
+# Python / 虚拟环境 / 缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# 仿真中间大数据文件（仅提交整理后的曲线数据 JSON/CSV/图表）
+*.raw/
+*.psf/
+*.psfxl/
+*.log
+*.ic0
+*.fc
+*.tran
+*.s2p.bak
+cds.log*
+panic.log*
+.cadence/
+*.oa.cdslck*
+
+# 系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+~$*.docx
+~$*.pptx
+~$*.xlsx

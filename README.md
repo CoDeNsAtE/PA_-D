@@ -1,0 +1,61 @@
+# PA 负延迟（PA_-D）— 面向双工器减腔的超高 FOM 负群时延器研究与设计
+
+本项目针对无线射频前端 **PA 前馈对消实现双工器减腔** 的核心瓶颈，围绕负群时延器（Negative Group Delay, NGD）的因果物理极限突破、高阶有理综合方法论、系统级闭环验证以及服务器 Cadence Virtuoso / Spectre / ADS 电路仿真与 PCB 落地展开系统研发。
+
+---
+
+## 一、项目核心目标（见 [问题.jpg](问题.jpg)）
+- **理论突破**：突破传统线性因果介质/谐振腔 NGD 优值极限（Kandic & Bridges 2011/2013，传统业界 FOM 仅 `0.3 ~ 0.6`），给出系统化电路设计方法论；
+- **关键指标**：
+  $$\mathrm{FOM} = \frac{\mathrm{NGD} \cdot \Delta\omega}{\sqrt{A}} > 1$$
+  - 参考频段 A：`F1 ± 150 MHz`（300 MHz 带宽）或 参考频段 B：`F2 ± 650 MHz`（1.3 GHz 带宽）；
+  - 带内群时延波动 `< ±10%`；
+  - 适用于 PCB 集成，具备商用量产性。
+- **验证阶段**：阶段一（理论分析 + 仿真论证可行性）$\to$ 阶段二（电路打样与实测达标）。
+
+---
+
+## 二、当前核心阶段一成果
+
+1. **红蓝队对抗审核与物理极限摸排**（[docs/reports/red_blue_ngd_exploration.md](docs/reports/red_blue_ngd_exploration.md)）
+   - 精确复现并揭示 Kandic & Bridges (2013) `0.565` 半椭圆极限的隐藏假设；
+   - 提出 **带边保护零点准椭圆 NGD（GN-NGD）** 凸优化综合机理，在纯因果 LTI 框架内打破 $\sqrt{A}$ 标度锁定；
+   - 数学证伪 4 类高发误区（Non-Foster 破因果极限、子带滤波器组并行、纯 LPTV 零次谐波破极限、非线性限幅 VNA 刷分）。
+2. **双版本完整技术方案与 5G NR 300 MHz OFDM 闭环验证**（[docs/reports/dual_version_ngd_proposals.md](docs/reports/dual_version_ngd_proposals.md)）
+   - **保守稳健版（方案 A）**：12~14 阶 Co-Equalized GN-NGD + 4 阶线性相位 Bessel 提取滤波器联合均衡；最大低通 $Q=11.4$，级联通带总起伏仅 **0.86 dB**，净带外噪声抬升压低至 **+11.3 dB**，300 MHz 5G OFDM 实测平均对消深度 **24.2 dB**（最差子载波 **21.0 dB**）；
+   - **激进突破版（方案 B）**：16~18 阶单体严格 3.00 dB 通带硬破 1.0 + 宽带零中频 I/Q 搬移（LTC5594 + ADRF6720 + LTC6409/LMH5401）+ 带外频率选择性瞬态护盾（FSL），兼容频段 B（1.3 GHz）与 IBW 敏捷追踪。
+
+![双版本性能对比](docs/figures/dual_version_ngd_performance.png)
+
+---
+
+## 三、仓库目录结构
+
+```text
+PA_-D/
+├── 问题.jpg                                   # 项目原始需求说明
+├── README.md                                  # 项目总览
+├── AGENTS.md                                  # AI Agent 与服务器协作规范
+├── .gitignore                                 # 严格屏蔽私钥、.env、仿真大数据
+├── docs/
+│   ├── reports/
+│   │   ├── red_blue_ngd_exploration.md        # 红蓝队8大路线对抗摸排报告
+│   │   └── dual_version_ngd_proposals.md      # 保守版/激进版阶段一完整方案书
+│   └── figures/
+│       ├── dual_version_ngd_performance.png   # 幅频/群时延/因果极限包络图
+│       └── dual_version_ofdm_cancellation.png # 零极点图与300MHz 5G OFDM对消图
+├── scripts/
+│   └── theory/
+│       ├── synthesize_ngd.py                  # Hilbert-LP + Vector Fitting 综合引擎
+│       ├── finalize_plots.py                  # 无 Froissart 偶极子综合与 MC/OFDM 验证
+│       └── polish_final_figs.py               # Bessel 联合均衡与最终图表生成脚本
+└── tools/
+    └── virtuoso-tunnel/                       # 学院 EDA 服务器 Virtuoso Bridge 接入工具集
+        ├── README.md                          # 服务器连接与日常操作手册
+        ├── .env.example / ssh_config.template # 配置模板（不含真实密钥与密码）
+        ├── start_tunnel.ps1 / .bat            # WMI 独立 SSH 隧道启动脚本（端口 65458）
+        ├── stop_tunnel.ps1 / .bat             # 隧道关闭与状态清理
+        ├── vb.ps1 / vb.py                     # virtuoso-bridge CLI 入口
+        ├── rsh.py                             # 基于 ed25519 密钥的远程批处理命令工具
+        └── connect_x11.bat                    # MobaXterm X11 图形登录脚本
+```
