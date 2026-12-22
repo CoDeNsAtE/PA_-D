@@ -1,0 +1,10 @@
+;; Open key PA_NGD schematics in Virtuoso GUI for visual inspection
+let((w1 w2)
+  w1 = hiOpenWindow(?type "graphics" ?bBox list(100:100 1100:750))
+  geOpen(?window w1 ?lib "PA_NGD" ?cell "ngd_biquad_stage" ?view "schematic" ?mode "r")
+  hiZoomAbsoluteScale(w1 0.9)
+  w2 = hiOpenWindow(?type "graphics" ?bBox list(140:140 1240:780))
+  geOpen(?window w2 ?lib "PA_NGD" ?cell "ngd_cons_coeq12" ?view "schematic" ?mode "r")
+  hiZoomAbsoluteScale(w2 0.9)
+  list(w1 w2)
+)

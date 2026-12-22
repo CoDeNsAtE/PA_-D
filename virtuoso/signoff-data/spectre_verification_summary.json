@@ -1,0 +1,82 @@
+{
+  "simulator": "Cadence Spectre 20.1.0 (64-bit) on mst002 (172.16.108.251)",
+  "library": "PA_NGD",
+  "band": "Band A (F1 +- 150 MHz, 300 MHz full BW, baseband equivalent 0.1~150 MHz)",
+  "sp": {
+    "baseline_bessel6": {
+      "pb_span_dB": 2.985,
+      "oob_rise_dB": 18.289,
+      "ngd0_ns": 1.198,
+      "ngd_mid_ns": 1.1796,
+      "rip0_pct": 3.07,
+      "rip_mid_pct": 1.56,
+      "fom_0": 0.528,
+      "fom_mid": 0.5199,
+      "s11_max_dB": -360.0,
+      "s22_max_dB": -360.0
+    },
+    "cons_coeq12": {
+      "pb_span_dB": 6.001,
+      "oob_rise_dB": 34.752,
+      "ngd0_ns": 2.7641,
+      "ngd_mid_ns": 2.7645,
+      "rip0_pct": 9.02,
+      "rip_mid_pct": 9.01,
+      "fom_0": 0.8838,
+      "fom_mid": 0.8839,
+      "s11_max_dB": -360.0,
+      "s22_max_dB": -360.0
+    },
+    "cons_cascade_bessel4": {
+      "pb_span_dB": 0.638,
+      "oob_rise_dB": 20.065,
+      "ngd0_ns": -0.2669,
+      "ngd_mid_ns": -0.1652,
+      "rip0_pct": 168.33,
+      "rip_mid_pct": 210.4,
+      "fom_0": 0.0,
+      "fom_mid": 0.0,
+      "s11_max_dB": -360.0,
+      "s22_max_dB": -360.0
+    },
+    "aggr_pure16": {
+      "pb_span_dB": 2.997,
+      "oob_rise_dB": 51.665,
+      "ngd0_ns": 3.5286,
+      "ngd_mid_ns": 3.8993,
+      "rip0_pct": 21.02,
+      "rip_mid_pct": 9.51,
+      "fom_0": 0.9253,
+      "fom_mid": 1.0226,
+      "s11_max_dB": -360.0,
+      "s22_max_dB": -360.0
+    }
+  },
+  "transient_gaussian_5ns": {
+    "t_in_peak_ns": 50.0,
+    "v_base": {
+      "t_peak_ns": 48.8,
+      "delta_t_ns": -1.2,
+      "v_peak_V": 1.0145,
+      "tail_max_V": 6.56e-12
+    },
+    "v_cons": {
+      "t_peak_ns": 47.3001,
+      "delta_t_ns": -2.6999,
+      "v_peak_V": 1.0465,
+      "tail_max_V": 9.394e-08
+    },
+    "v_casc": {
+      "t_peak_ns": 50.3239,
+      "delta_t_ns": 0.3239,
+      "v_peak_V": 1.0164,
+      "tail_max_V": 3.62e-08
+    },
+    "v_aggr": {
+      "t_peak_ns": 46.4001,
+      "delta_t_ns": -3.5999,
+      "v_peak_V": 1.0271,
+      "tail_max_V": 1.995e-06
+    }
+  }
+}

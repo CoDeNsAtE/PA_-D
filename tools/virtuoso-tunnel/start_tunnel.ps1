@@ -98,7 +98,7 @@ if ($listenPid -ne 0) {
 $errFile = Join-Path $kit 'tunnel_err.txt'
 $outFile = Join-Path $kit 'tunnel_out.txt'
 if (Test-Path $errFile) { Remove-Item $errFile -Force -ErrorAction SilentlyContinue }
-$launchCmd = '"' + $sshExe + '" -F "' + $sshCfg + '" -E "' + $errFile + '" -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o TCPKeepAlive=yes -N -L ' + $localPort + ':127.0.0.1:' + $remotePort + ' ' + $user + '@' + $hostIp
+$launchCmd = '"' + $sshExe + '" -F "' + $sshCfg + '" -E "' + $errFile + '" -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -o TCPKeepAlive=yes -N -L 127.0.0.1:' + $localPort + ':127.0.0.1:' + $remotePort + ' ' + $user + '@' + $hostIp
 $procId = 0
 try {
   $res = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $launchCmd }

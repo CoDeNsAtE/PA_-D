@@ -24,6 +24,12 @@
 2. **双版本完整技术方案与 5G NR 300 MHz OFDM 闭环验证**（[docs/reports/dual_version_ngd_proposals.md](docs/reports/dual_version_ngd_proposals.md)）
    - **保守稳健版（方案 A）**：12~14 阶 Co-Equalized GN-NGD + 4 阶线性相位 Bessel 提取滤波器联合均衡；最大低通 $Q=11.4$，级联通带总起伏仅 **0.86 dB**，净带外噪声抬升压低至 **+11.3 dB**，300 MHz 5G OFDM 实测平均对消深度 **24.2 dB**（最差子载波 **21.0 dB**）；
    - **激进突破版（方案 B）**：16~18 阶单体严格 3.00 dB 通带硬破 1.0 + 宽带零中频 I/Q 搬移（LTC5594 + ADRF6720 + LTC6409/LMH5401）+ 带外频率选择性瞬态护盾（FSL），兼容频段 B（1.3 GHz）与 IBW 敏捷追踪。
+3. **Cadence Virtuoso 建库与 Spectre 20.1.0 频域/瞬态实测闭环**（[docs/reports/virtuoso_spectre_verification_report.md](docs/reports/virtuoso_spectre_verification_report.md)）
+   - 在 `172.16.108.251` (`mst002`) 建成 `PA_NGD` 层次化库（9 个 Cell 全部 `schCheck` 0 Errors / 0 Warnings），并配置 `~/workspace/.cdsinit` 实现桥接自启与零弹窗 License；
+   - Spectre SP 实测验证：`Aggr-Pure` 16 阶单体达到 **`FOM_mid = 1.0226 > 1.0`**（3.00 dB 通带，$\pm 9.5\%$ 波动），`Cons-CoEq` 12 阶与 4 阶 Bessel 提取滤波器级联后总通带平坦度仅 **`0.64 dB`**（抵消 91% 延时）；
+   - Spectre 瞬态高斯脉冲实测：`Cons-CoEq` 超前 **`-2.70 ns`**、`Aggr-Pure` 超前 **`-3.60 ns`**，且 100% BIBO 稳定无振荡。
+
+![Cadence Spectre SP与瞬态实测验证](docs/figures/spectre_virtuoso_verification.png)
 
 ![双版本性能对比](docs/figures/dual_version_ngd_performance.png)
 

@@ -1,0 +1,61 @@
+// Generated for: spectre
+// Generated on: Dec 22 16:57:19 2026
+// Design library name: PA_NGD
+// Design cell name: tb_ngd_baseline6
+// Design view name: schematic
+simulator lang=spectre
+global 0
+
+// Library name: PA_NGD
+// Cell name: ngd_biquad_stage
+// View name: schematic
+subckt ngd_biquad_stage IN OUT
+parameters Rz=10 Rp=10 Lz=100n Lp=100n Cz=10p Cp=10p
+    Rdcz (net8 OUT) resistor r=10M
+    Rz (VG net12) resistor r=Rz
+    Rdcp (net5 VG) resistor r=10M
+    Rp (IN net13) resistor r=Rp
+    Lz (net12 net8) inductor l=Lz
+    Lp (net13 net5) inductor l=Lp
+    Cz (net8 OUT) capacitor c=Cz
+    Cp (net5 VG) capacitor c=Cp
+    Eamp (OUT 0 VG 0) vcvs gain=-1e6
+ends ngd_biquad_stage
+// End of subcircuit definition.
+
+// Library name: PA_NGD
+// Cell name: ngd_baseline_bessel6
+// View name: schematic
+subckt ngd_baseline_bessel6 IN OUT
+    Rout50 (net7 OUT) resistor r=50
+    Rin50 (IN 0) resistor r=50
+    Eout (net7 0 net5 0) vcvs gain=-2
+    Ein (N0 0 IN 0) vcvs gain=1
+    S3 (N2 net5) ngd_biquad_stage Rz=71.337 Rp=48.602 Lz=53.291n \
+        Lp=24.735n Cz=10p Cp=10p
+    S2 (N1 N2) ngd_biquad_stage Rz=134.680 Rp=91.756 Lz=67.758n Lp=31.451n \
+        Cz=10p Cp=10p
+    S1 (N0 N1) ngd_biquad_stage Rz=169.876 Rp=115.735 Lz=75.153n \
+        Lp=34.883n Cz=10p Cp=10p
+ends ngd_baseline_bessel6
+// End of subcircuit definition.
+
+// Library name: PA_NGD
+// Cell name: tb_ngd_baseline6
+// View name: schematic
+PORT1 (VIN 0) port r=50 num=1 type=sine
+I_DUT (VIN VOUT) ngd_baseline_bessel6
+PORT2 (VOUT 0) port r=50 num=2 type=dc
+simulatorOptions options psfversion="1.1.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27.0 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 \
+    rforce=1 maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../../../../../workspace/sim_PA_NGD/tb_ngd_baseline6/psf/sens.output" \
+    checklimitdest=psf 
+sp sp ports=[PORT1 PORT2] start=0.1M stop=450M step=0.5M donoise=no file="/home/yjs26216899/workspace/sim_PA_NGD/touchstone/tb_ngd_baseline6.s2p" datafmt=touchstone annotate=status 
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+saveOptions options save=allpub

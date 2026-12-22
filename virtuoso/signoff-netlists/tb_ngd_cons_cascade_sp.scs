@@ -1,0 +1,86 @@
+// Generated for: spectre
+// Generated on: Dec 22 16:57:20 2026
+// Design library name: PA_NGD
+// Design cell name: tb_ngd_cons_cascade
+// Design view name: schematic
+simulator lang=spectre
+global 0
+
+// Library name: PA_NGD
+// Cell name: ext_bpf_bessel4
+// View name: schematic
+subckt ext_bpf_bessel4 IN OUT
+    Rout50 (net9 OUT) resistor r=50
+    R2 (MID net12) resistor r=111.015
+    R1 (net16 net15) resistor r=192.085
+    Rin50 (IN 0) resistor r=50
+    E2 (net9 0 net7 0) vcvs gain=2
+    E1 (MID 0 net5 0) vcvs gain=1
+    Ein (net16 0 IN 0) vcvs gain=1
+    L2 (net12 net7) inductor l=79.971n
+    L1 (net15 net5) inductor l=100.512n
+    C2 (net7 0) capacitor c=10p
+    C1 (net5 0) capacitor c=10p
+ends ext_bpf_bessel4
+// End of subcircuit definition.
+
+// Library name: PA_NGD
+// Cell name: ngd_biquad_stage
+// View name: schematic
+subckt ngd_biquad_stage IN OUT
+parameters Rz=10 Rp=10 Lz=100n Lp=100n Cz=10p Cp=10p
+    Rdcz (net8 OUT) resistor r=10M
+    Rz (VG net12) resistor r=Rz
+    Rdcp (net5 VG) resistor r=10M
+    Rp (IN net13) resistor r=Rp
+    Lz (net12 net8) inductor l=Lz
+    Lp (net13 net5) inductor l=Lp
+    Cz (net8 OUT) capacitor c=Cz
+    Cp (net5 VG) capacitor c=Cp
+    Eamp (OUT 0 VG 0) vcvs gain=-1e6
+ends ngd_biquad_stage
+// End of subcircuit definition.
+
+// Library name: PA_NGD
+// Cell name: ngd_cons_coeq12
+// View name: schematic
+subckt ngd_cons_coeq12 IN OUT
+    Rout50 (net7 OUT) resistor r=50
+    Rin50 (IN 0) resistor r=50
+    Eout (net7 0 net5 0) vcvs gain=2
+    Ein (N0 0 IN 0) vcvs gain=1
+    S6 (N5 net5) ngd_biquad_stage Rz=30.901 Rp=39.416 Lz=31.252n \
+        Lp=11.619n Cz=10p Cp=10p
+    S5 (N4 N5) ngd_biquad_stage Rz=8.323 Rp=24.620 Lz=76.416n Lp=47.786n \
+        Cz=10p Cp=10p
+    S4 (N3 N4) ngd_biquad_stage Rz=9.250 Rp=38.905 Lz=91.092n Lp=47.331n \
+        Cz=10p Cp=10p
+    S3 (N2 N3) ngd_biquad_stage Rz=29.533 Rp=25.339 Lz=90.765n Lp=72.861n \
+        Cz=10p Cp=10p
+    S2 (N1 N2) ngd_biquad_stage Rz=75.185 Rp=27.518 Lz=132.330n Lp=81.836n \
+        Cz=10p Cp=10p
+    S1 (N0 N1) ngd_biquad_stage Rz=297.488 Rp=18.463 Lz=262.501n \
+        Lp=83.150n Cz=10p Cp=10p
+ends ngd_cons_coeq12
+// End of subcircuit definition.
+
+// Library name: PA_NGD
+// Cell name: tb_ngd_cons_cascade
+// View name: schematic
+PORT1 (VIN 0) port r=50 num=1 type=sine
+I_EXT (VIN VMID) ext_bpf_bessel4
+I_DUT (VMID VOUT) ngd_cons_coeq12
+PORT2 (VOUT 0) port r=50 num=2 type=dc
+simulatorOptions options psfversion="1.1.0" reltol=1e-3 vabstol=1e-6 \
+    iabstol=1e-12 temp=27.0 tnom=27 scalem=1.0 scale=1.0 gmin=1e-12 \
+    rforce=1 maxnotes=5 maxwarns=5 digits=5 cols=80 pivrel=1e-3 \
+    sensfile="../../../../../workspace/sim_PA_NGD/tb_ngd_cons_cascade/psf/sens.output" \
+    checklimitdest=psf 
+sp sp ports=[PORT1 PORT2] start=0.1M stop=450M step=0.5M donoise=no file="/home/yjs26216899/workspace/sim_PA_NGD/touchstone/tb_ngd_cons_cascade.s2p" datafmt=touchstone annotate=status 
+modelParameter info what=models where=rawfile
+element info what=inst where=rawfile
+outputParameter info what=output where=rawfile
+designParamVals info what=parameters where=rawfile
+primitives info what=primitives where=rawfile
+subckts info what=subckts where=rawfile
+saveOptions options save=allpub

@@ -1,0 +1,115 @@
+// PA_NGD Spectre Transient Verification (Subcircuits extracted directly from Virtuoso OA)
+simulator lang=spectre
+global 0
+
+subckt ngd_biquad_stage IN OUT
+parameters Rz=10 Rp=10 Lz=100n Lp=100n Cz=10p Cp=10p
+    Rdcz (net8 OUT) resistor r=10M
+    Rz (VG net12) resistor r=Rz
+    Rdcp (net5 VG) resistor r=10M
+    Rp (IN net13) resistor r=Rp
+    Lz (net12 net8) inductor l=Lz
+    Lp (net13 net5) inductor l=Lp
+    Cz (net8 OUT) capacitor c=Cz
+    Cp (net5 VG) capacitor c=Cp
+    Eamp (OUT 0 VG 0) vcvs gain=-1e6
+ends ngd_biquad_stage
+
+subckt ext_bpf_bessel4 IN OUT
+    Rout50 (net9 OUT) resistor r=50
+    R2 (MID net12) resistor r=111.015
+    R1 (net16 net15) resistor r=192.085
+    Rin50 (IN 0) resistor r=50
+    E2 (net9 0 net7 0) vcvs gain=2
+    E1 (MID 0 net5 0) vcvs gain=1
+    Ein (net16 0 IN 0) vcvs gain=1
+    L2 (net12 net7) inductor l=79.971n
+    L1 (net15 net5) inductor l=100.512n
+    C2 (net7 0) capacitor c=10p
+    C1 (net5 0) capacitor c=10p
+ends ext_bpf_bessel4
+
+subckt ngd_baseline_bessel6 IN OUT
+    Rout50 (net7 OUT) resistor r=50
+    Rin50 (IN 0) resistor r=50
+    Eout (net7 0 net5 0) vcvs gain=-2
+    Ein (N0 0 IN 0) vcvs gain=1
+    S3 (N2 net5) ngd_biquad_stage Rz=71.337 Rp=48.602 Lz=53.291n \
+        Lp=24.735n Cz=10p Cp=10p
+    S2 (N1 N2) ngd_biquad_stage Rz=134.680 Rp=91.756 Lz=67.758n Lp=31.451n \
+        Cz=10p Cp=10p
+    S1 (N0 N1) ngd_biquad_stage Rz=169.876 Rp=115.735 Lz=75.153n \
+        Lp=34.883n Cz=10p Cp=10p
+ends ngd_baseline_bessel6
+
+subckt ngd_cons_coeq12 IN OUT
+    Rout50 (net7 OUT) resistor r=50
+    Rin50 (IN 0) resistor r=50
+    Eout (net7 0 net5 0) vcvs gain=2
+    Ein (N0 0 IN 0) vcvs gain=1
+    S6 (N5 net5) ngd_biquad_stage Rz=30.901 Rp=39.416 Lz=31.252n \
+        Lp=11.619n Cz=10p Cp=10p
+    S5 (N4 N5) ngd_biquad_stage Rz=8.323 Rp=24.620 Lz=76.416n Lp=47.786n \
+        Cz=10p Cp=10p
+    S4 (N3 N4) ngd_biquad_stage Rz=9.250 Rp=38.905 Lz=91.092n Lp=47.331n \
+        Cz=10p Cp=10p
+    S3 (N2 N3) ngd_biquad_stage Rz=29.533 Rp=25.339 Lz=90.765n Lp=72.861n \
+        Cz=10p Cp=10p
+    S2 (N1 N2) ngd_biquad_stage Rz=75.185 Rp=27.518 Lz=132.330n Lp=81.836n \
+        Cz=10p Cp=10p
+    S1 (N0 N1) ngd_biquad_stage Rz=297.488 Rp=18.463 Lz=262.501n \
+        Lp=83.150n Cz=10p Cp=10p
+ends ngd_cons_coeq12
+
+subckt ngd_aggr_pure16 IN OUT
+    Rout50 (net7 OUT) resistor r=50
+    Rin50 (IN 0) resistor r=50
+    Eout (net7 0 net5 0) vcvs gain=2
+    Ein (N0 0 IN 0) vcvs gain=1
+    S8 (N7 net5) ngd_biquad_stage Rz=37.602 Rp=40.401 Lz=76.803n \
+        Lp=11.811n Cz=10p Cp=10p
+    S7 (N6 N7) ngd_biquad_stage Rz=2.660 Rp=22.903 Lz=89.821n Lp=36.564n \
+        Cz=10p Cp=10p
+    S6 (N5 N6) ngd_biquad_stage Rz=2.848 Rp=13.241 Lz=92.488n Lp=69.115n \
+        Cz=10p Cp=10p
+    S5 (N4 N5) ngd_biquad_stage Rz=8.392 Rp=39.571 Lz=92.964n Lp=72.894n \
+        Cz=10p Cp=10p
+    S4 (N3 N4) ngd_biquad_stage Rz=2.716 Rp=9.152 Lz=94.802n Lp=82.185n \
+        Cz=10p Cp=10p
+    S3 (N2 N3) ngd_biquad_stage Rz=3.515 Rp=2.580 Lz=96.754n Lp=82.685n \
+        Cz=10p Cp=10p
+    S2 (N1 N2) ngd_biquad_stage Rz=77.002 Rp=2.530 Lz=147.459n Lp=84.728n \
+        Cz=10p Cp=10p
+    S1 (N0 N1) ngd_biquad_stage Rz=351.784 Rp=3.293 Lz=486.706n \
+        Lp=102.005n Cz=10p Cp=10p
+ends ngd_aggr_pure16
+
+// Band-limited Gaussian pulse source (t0=50ns, sigma=5.0ns -> BW < 130 MHz)
+// 2V open-circuit with 50-ohm source impedance -> 1.0V peak at matched 50-ohm DUT input!
+Vsrc (vsrc_int 0) vsource type=pwl file="/home/yjs26216899/workspace/sim_PA_NGD/tran/gauss_5ns.pwl" scale=2.0
+Rsrc_base (vsrc_int vin_base) resistor r=50
+Rsrc_cons (vsrc_int vin_cons) resistor r=50
+Rsrc_casc (vsrc_int vin_casc) resistor r=50
+Rsrc_aggr (vsrc_int vin_aggr) resistor r=50
+
+// Reference matched 50-ohm input node (1.0V peak at t=50.0ns)
+Rsrc_ref (vsrc_int v_in) resistor r=50
+Rload_ref (v_in 0) resistor r=50
+
+// 4 DUTs terminated in 50 ohm
+I_BASE (vin_base v_base) ngd_baseline_bessel6
+R_BASE (v_base 0) resistor r=50
+
+I_CONS (vin_cons v_cons) ngd_cons_coeq12
+R_CONS (v_cons 0) resistor r=50
+
+I_EXT  (vin_casc v_ext_mid) ext_bpf_bessel4
+I_CASC (v_ext_mid v_casc) ngd_cons_coeq12
+R_CASC (v_casc 0) resistor r=50
+
+I_AGGR (vin_aggr v_aggr) ngd_aggr_pure16
+R_AGGR (v_aggr 0) resistor r=50
+
+simulatorOptions options reltol=1e-4 vabstol=1e-7 iabstol=1e-12 temp=27.0 gmin=1e-12
+tran tran stop=100n maxstep=50p errpreset=conservative
+save v_in v_base v_cons v_casc v_aggr
