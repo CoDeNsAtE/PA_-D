@@ -17,6 +17,8 @@
 
 ## 二、当前核心阶段一成果
 
+0. **📘 新手必读：零基础研究生入门与 Virtuoso 电路原理全解 PDF 手册**（[docs/reports/PA_NGD_电路原理与研究思路入门手册.pdf](docs/reports/PA_NGD_电路原理与研究思路入门手册.pdf)）
+   - 共 15 页图文精排手册，从双工器减腔物理直觉、FOM 公式与红蓝排雷讲起，配 5 张高清矢量原理图逐个拆解 Virtuoso `PA_NGD` 库全部 9 个 Cell 与 5 套测试台，附带 Spectre 20.1.0 波形精读与零基础实操清单。
 1. **红蓝队对抗审核与物理极限摸排**（[docs/reports/red_blue_ngd_exploration.md](docs/reports/red_blue_ngd_exploration.md)）
    - 精确复现并揭示 Kandic & Bridges (2013) `0.565` 半椭圆极限的隐藏假设；
    - 提出 **带边保护零点准椭圆 NGD（GN-NGD）** 凸优化综合机理，在纯因果 LTI 框架内打破 $\sqrt{A}$ 标度锁定；
@@ -45,16 +47,25 @@ PA_-D/
 ├── .gitignore                                 # 严格屏蔽私钥、.env、仿真大数据
 ├── docs/
 │   ├── reports/
+│   │   ├── PA_NGD_电路原理与研究思路入门手册.pdf # 15页零基础研究生图文入门与电路原理全解手册
 │   │   ├── red_blue_ngd_exploration.md        # 红蓝队8大路线对抗摸排报告
-│   │   └── dual_version_ngd_proposals.md      # 保守版/激进版阶段一完整方案书
+│   │   ├── dual_version_ngd_proposals.md      # 保守版/激进版阶段一完整方案书
+│   │   └── virtuoso_spectre_verification_report.md # Cadence Virtuoso + Spectre 实测报告
 │   └── figures/
 │       ├── dual_version_ngd_performance.png   # 幅频/群时延/因果极限包络图
-│       └── dual_version_ofdm_cancellation.png # 零极点图与300MHz 5G OFDM对消图
+│       ├── dual_version_ofdm_cancellation.png # 零极点图与300MHz 5G OFDM对消图
+│       └── spectre_virtuoso_verification.png  # Spectre SP 与瞬态高斯脉冲超前实测图
 ├── scripts/
+│   ├── docs/
+│   │   └── build_guide_pdf.py                 # 15页入门手册 PDF 可复现生成脚本（含矢量 SVG）
 │   └── theory/
 │       ├── synthesize_ngd.py                  # Hilbert-LP + Vector Fitting 综合引擎
 │       ├── finalize_plots.py                  # 无 Froissart 偶极子综合与 MC/OFDM 验证
-│       └── polish_final_figs.py               # Bessel 联合均衡与最终图表生成脚本
+│       ├── polish_final_figs.py               # Bessel 联合均衡与最终图表生成脚本
+│       └── analyze_spectre_results.py         # Spectre s2p / psfascii 实测解析与画图
+├── virtuoso/
+│   ├── skill/                                 # PA_NGD 建库 SKILL 脚本与 .cdsinit 模板
+│   └── spectre/                               # 导出网表、.s2p 与瞬态验证精简数据
 └── tools/
     └── virtuoso-tunnel/                       # 学院 EDA 服务器 Virtuoso Bridge 接入工具集
         ├── README.md                          # 服务器连接与日常操作手册
