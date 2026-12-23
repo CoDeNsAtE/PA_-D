@@ -1,0 +1,26 @@
+{
+  "cons_real": {
+    "iip3_inb_dbm": 25.99,
+    "oip3_inb_dbm": 27.95,
+    "p1db_inb_75M_dbm": 8.16,
+    "gain_75M_db": 2.01,
+    "p1db_oob_220M_dbm": -27.71,
+    "gain_220M_db": 37.05
+  },
+  "cons_cascade_real": {
+    "iip3_inb_dbm": 26.27,
+    "oip3_inb_dbm": 26.67,
+    "p1db_inb_75M_dbm": 9.63,
+    "gain_75M_db": 0.4,
+    "p1db_oob_220M_dbm": -13.21,
+    "gain_220M_db": 22.91
+  },
+  "aggr_real": {
+    "iip3_inb_dbm": 26.5,
+    "oip3_inb_dbm": 28.57,
+    "p1db_inb_75M_dbm": 8.07,
+    "gain_75M_db": 2.11,
+    "p1db_oob_220M_dbm": -43.44,
+    "gain_220M_db": 52.43
+  }
+}

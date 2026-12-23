@@ -27,9 +27,15 @@
    - **保守稳健版（方案 A）**：12~14 阶 Co-Equalized GN-NGD + 4 阶线性相位 Bessel 提取滤波器联合均衡；最大低通 $Q=11.4$，级联通带总起伏仅 **0.86 dB**，净带外噪声抬升压低至 **+11.3 dB**，300 MHz 5G OFDM 实测平均对消深度 **24.2 dB**（最差子载波 **21.0 dB**）；
    - **激进突破版（方案 B）**：16~18 阶单体严格 3.00 dB 通带硬破 1.0 + 宽带零中频 I/Q 搬移（LTC5594 + ADRF6720 + LTC6409/LMH5401）+ 带外频率选择性瞬态护盾（FSL），兼容频段 B（1.3 GHz）与 IBW 敏捷追踪。
 3. **Cadence Virtuoso 建库与 Spectre 20.1.0 频域/瞬态实测闭环**（[docs/reports/virtuoso_spectre_verification_report.md](docs/reports/virtuoso_spectre_verification_report.md)）
-   - 在 `172.16.108.251` (`mst002`) 建成 `PA_NGD` 层次化库（9 个 Cell 全部 `schCheck` 0 Errors / 0 Warnings），并配置 `~/workspace/.cdsinit` 实现桥接自启与零弹窗 License；
-   - Spectre SP 实测验证：`Aggr-Pure` 16 阶单体达到 **`FOM_mid = 1.0226 > 1.0`**（3.00 dB 通带，$\pm 9.5\%$ 波动），`Cons-CoEq` 12 阶与 4 阶 Bessel 提取滤波器级联后总通带平坦度仅 **`0.64 dB`**（抵消 91% 延时）；
-   - Spectre 瞬态高斯脉冲实测：`Cons-CoEq` 超前 **`-2.70 ns`**、`Aggr-Pure` 超前 **`-3.60 ns`**，且 100% BIBO 稳定无振荡。
+   - 在 `172.16.108.251` (`mst002`) 建成 `PA_NGD` 层次化库（20 个 Cell 全部 `schCheck` 0 Errors / 0 Warnings），并配置 `~/workspace/.cdsinit` 实现桥接自启与零弹窗 License；
+   - 理想模型验证：`Aggr-Pure` 16 阶单体达到 **`FOM_mid = 1.0226 > 1.0`**（3.00 dB 通带，$\pm 9.5\%$ 波动），`Cons-CoEq` 12 阶与 4 阶 Bessel 提取滤波器级联后总通带平坦度仅 **`0.64 dB`**（抵消 91% 延时）；
+   - 理想瞬态高斯脉冲实测：`Cons-CoEq` 超前 **`-2.70 ns`**、`Aggr-Pure` 超前 **`-3.60 ns`**，100% BIBO 稳定。
+4. **真实商用硬件非理想建模 + 双并联 RLC 稳态重构 + 五维 Spectre 实测**（[docs/reports/nonideal_hardware_verification_report.md](docs/reports/nonideal_hardware_verification_report.md)）
+   - 暴露并根治真实高速运放（LTC6409 级 10 GHz GBW、0.6 pF $C_{\text{in}}$、3 Ω $R_{\text{out}}$、1.1 nV/$\sqrt{\text{Hz}}$）在原串联 RLC 拓扑下的 1.6 GHz 自激隐患（`PM = -96°`），重构为**统一标准 `220 nH` ($Q_L=60$) 电感的双并联 RLC 拓扑**；
+   - 原生 Spectre `STB` 实测最差级相位裕度 **`PM = 65.5°`（保守）/ `58.6°`（激进）**、增益裕度 `20.2 / 17.1 dB`，与理论吻合 4 位有效数字；
+   - 预畸变 + 级联顺序优化后，保守级联版实测通带起伏 **`1.04 dB`**（抵消 99% 延时）、带内 **IIP3 = `+26.3 dBm`** / **P1dB = `+9.6 dBm`** / 220 MHz 带外阻塞 P1dB = **`-13.2 dBm`**（比激进版高 30.2 dB），**常规 1%RC/2%L 免调蒙特卡洛（600 次实测）量产良率达 `100.0%`**！
+
+![Cadence Spectre 真实硬件五维实测看板](docs/figures/spectre_real_hardware_dashboard.png)
 
 ![Cadence Spectre SP与瞬态实测验证](docs/figures/spectre_virtuoso_verification.png)
 
