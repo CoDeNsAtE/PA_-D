@@ -1,0 +1,212 @@
+Options ResourceUsage=yes UseNutmegFormat=no EnableOptim=no Temp=16.85 TopDesignName="ads_env_wifi7_3p60"
+#uselib "ckt", "VtRF_SStudio"
+model SSub1 SSUB Er=3.66 B=1.524 mm T=0.035 mm Cond=5.8e7 TanD=0.0037 Rough=0.4 um
+
+define DUT_NGD_Hyb90 ( pin p_thru p_cpl p_iso )
+SBCLIN:C1 pin p_cpl p_iso p_thru W=0.3090 mm S=0.0982 mm L=12.8311 mm Subst="SSub1"
+end DUT_NGD_Hyb90
+
+define DUT_NGD_LoadS1 ( pin )
+CAPQ:C01 pin n1 C=0.328030 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L1 n1 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C1 n1 0 C=0.622220 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L2 n2 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C2 n2 0 C=0.946460 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R2 n2 0 R=143.820000 Ohm
+INDQ:L3 n3 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C3 n3 0 C=0.965980 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L4 n4 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C4 n4 0 C=0.913160 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L5 n5 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C5 n5 0 C=0.910160 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R5 n5 0 R=6588.770000 Ohm
+INDQ:L6 n6 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C6 n6 0 C=1.048390 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_2 n1 n2 C=0.211910 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_1_4 n1 n4 L=151.039960 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_1_6 n1 n6 L=33.688760 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_2_3 n2 n3 L=19.677010 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_4 n3 n4 C=0.130180 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_6 n3 n6 C=0.050890 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_4_5 n4 n5 L=155.716260 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_5_6 n5 n6 C=0.100660 pF Q=1000.0 F=3.496784 GHz Mode=1
+end DUT_NGD_LoadS1
+
+define DUT_NGD_LoadS2 ( pin )
+CAPQ:C01 pin n1 C=0.462880 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L1 n1 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C1 n1 0 C=0.120470 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L2 n2 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C2 n2 0 C=0.859550 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L3 n3 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C3 n3 0 C=0.597270 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L4 n4 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C4 n4 0 C=0.887930 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R4 n4 0 R=117.070000 Ohm
+INDQ:L5 n5 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C5 n5 0 C=1.413680 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L6 n6 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C6 n6 0 C=0.819340 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_2 n1 n2 C=0.222940 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_4 n1 n4 C=0.169890 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_6 n1 n6 C=0.165900 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_2_3 n2 n3 C=0.071610 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_2_5 n2 n5 L=8.008130 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_4 n3 n4 C=0.244040 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_6 n3 n6 C=0.173700 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_4_5 n4 n5 L=8.904440 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_5_6 n5 n6 L=108.660070 nH Q=150.0 F=3.496784 GHz Mode=1
+end DUT_NGD_LoadS2
+
+define DUT_NGD_MMIC1 ( pin pout )
+Amplifier:AMP_CORE pin n_mid S21=dbpolar(20.309152,0) S11=polar(0.15849,-23) S22=polar(0.15849,-28) S12=polar(0.01259,-50) GainCompPower=22.00 GainComp=1 TOI=36.00 Psat=24.00 ReferToInput=0 NF=2.20 Zref=50
+TLIN:TL_pkg n_mid pout Z=50 Ohm E=50.4000 F=3.5 GHz
+end DUT_NGD_MMIC1
+
+define DUT_NGD_MMIC2 ( pin pout )
+Amplifier:AMP_CORE pin n_mid S21=dbpolar(20.394724,0) S11=polar(0.15849,-23) S22=polar(0.15849,-28) S12=polar(0.01259,-50) GainCompPower=22.00 GainComp=1 TOI=36.00 Psat=24.00 ReferToInput=0 NF=2.20 Zref=50
+TLIN:TL_pkg n_mid pout Z=50 Ohm E=50.4000 F=3.5 GHz
+end DUT_NGD_MMIC2
+
+define DUT_NGD ( pin pout )
+DUT_NGD_Hyb90:HYB1 pin h1_t h1_c h1_iso
+DUT_NGD_LoadS1:LD1A h1_t
+DUT_NGD_LoadS1:LD1B h1_c
+DUT_NGD_MMIC1:MMIC1 h1_iso n_mid
+DUT_NGD_Hyb90:HYB2 n_mid h2_t h2_c h2_iso
+DUT_NGD_LoadS2:LD2A h2_t
+DUT_NGD_LoadS2:LD2B h2_c
+DUT_NGD_MMIC2:MMIC2 h2_iso pout
+end DUT_NGD
+
+define DUT_COEQ_Hyb90 ( pin p_thru p_cpl p_iso )
+SBCLIN:C1 pin p_cpl p_iso p_thru W=0.3090 mm S=0.0982 mm L=12.8311 mm Subst="SSub1"
+end DUT_COEQ_Hyb90
+
+define DUT_COEQ_LoadS1 ( pin )
+CAPQ:C01 pin n1 C=0.328850 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L1 n1 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C1 n1 0 C=0.621680 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L2 n2 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C2 n2 0 C=0.951840 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R2 n2 0 R=144.260000 Ohm
+INDQ:L3 n3 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C3 n3 0 C=0.964260 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L4 n4 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C4 n4 0 C=0.912450 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L5 n5 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C5 n5 0 C=0.911640 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R5 n5 0 R=6434.350000 Ohm
+INDQ:L6 n6 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C6 n6 0 C=1.050960 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_2 n1 n2 C=0.211480 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_1_4 n1 n4 L=151.006250 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_1_6 n1 n6 L=34.087720 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_2_3 n2 n3 L=19.628630 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_4 n3 n4 C=0.129550 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_6 n3 n6 C=0.050990 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_4_5 n4 n5 L=155.747170 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_5_6 n5 n6 C=0.099980 pF Q=1000.0 F=3.496784 GHz Mode=1
+end DUT_COEQ_LoadS1
+
+define DUT_COEQ_LoadS2 ( pin )
+CAPQ:C01 pin n1 C=0.465410 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L1 n1 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C1 n1 0 C=0.120540 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L2 n2 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C2 n2 0 C=0.859170 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L3 n3 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C3 n3 0 C=0.597550 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L4 n4 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C4 n4 0 C=0.885080 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R4 n4 0 R=115.320000 Ohm
+INDQ:L5 n5 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C5 n5 0 C=1.416830 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L6 n6 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C6 n6 0 C=0.821270 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_2 n1 n2 C=0.222700 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_4 n1 n4 C=0.169710 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_6 n1 n6 C=0.165400 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_2_3 n2 n3 C=0.071590 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_2_5 n2 n5 L=8.041870 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_4 n3 n4 C=0.244250 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_6 n3 n6 C=0.172220 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_4_5 n4 n5 L=8.917490 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_5_6 n5 n6 L=107.140350 nH Q=150.0 F=3.496784 GHz Mode=1
+end DUT_COEQ_LoadS2
+
+define DUT_COEQ_MMIC1 ( pin pout )
+Amplifier:AMP_CORE pin n_mid S21=dbpolar(20.676174,0) S11=polar(0.15849,-23) S22=polar(0.15849,-28) S12=polar(0.01259,-50) GainCompPower=22.00 GainComp=1 TOI=36.00 Psat=24.00 ReferToInput=0 NF=2.20 Zref=50
+TLIN:TL_pkg n_mid pout Z=50 Ohm E=50.4000 F=3.5 GHz
+end DUT_COEQ_MMIC1
+
+define DUT_COEQ_MMIC2 ( pin pout )
+Amplifier:AMP_CORE pin n_mid S21=dbpolar(21.810444,0) S11=polar(0.15849,-23) S22=polar(0.15849,-28) S12=polar(0.01259,-50) GainCompPower=22.00 GainComp=1 TOI=36.00 Psat=24.00 ReferToInput=0 NF=2.20 Zref=50
+TLIN:TL_pkg n_mid pout Z=50 Ohm E=50.4000 F=3.5 GHz
+end DUT_COEQ_MMIC2
+
+define DUT_COEQ ( pin pout )
+DUT_COEQ_Hyb90:HYB1 pin h1_t h1_c h1_iso
+DUT_COEQ_LoadS1:LD1A h1_t
+DUT_COEQ_LoadS1:LD1B h1_c
+DUT_COEQ_MMIC1:MMIC1 h1_iso n_mid
+DUT_COEQ_Hyb90:HYB2 n_mid h2_t h2_c h2_iso
+DUT_COEQ_LoadS2:LD2A h2_t
+DUT_COEQ_LoadS2:LD2B h2_c
+DUT_COEQ_MMIC2:MMIC2 h2_iso pout
+end DUT_COEQ
+
+define DUT_BES4 ( pin pout )
+CAPQ:C01 pin n1 C=0.216934 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:C12 n1 n2 C=0.070409 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:C23 n2 n3 C=0.128509 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:C34 n3 n4 C=0.276622 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:C45 n4 pout C=0.939556 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L1 n1 0 L=1.200000 nH Q=300.0 F=3.496784 GHz Mode=2 Rdc=0.02 Ohm
+CAPQ:C1 n1 0 C=1.450635 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L2 n2 0 L=1.200000 nH Q=300.0 F=3.496784 GHz Mode=2 Rdc=0.02 Ohm
+CAPQ:C2 n2 0 C=1.527402 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L3 n3 0 L=1.200000 nH Q=300.0 F=3.496784 GHz Mode=2 Rdc=0.02 Ohm
+CAPQ:C3 n3 0 C=1.321189 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L4 n4 0 L=1.200000 nH Q=300.0 F=3.496784 GHz Mode=2 Rdc=0.02 Ohm
+CAPQ:C4 n4 0 C=0.994780 pF Q=1000.0 F=3.496784 GHz Mode=1
+end DUT_BES4
+
+
+; Advisor's official Keysight Signal Studio IEEE 802.11be (Wi-Fi 7) 80 MHz 256-QAM waveform
+VtRF_SStudio:SRC1 v_src 0 File="../wlanbe_80MHz_256QAM.wfm" Freq=3.600 GHz VoltageScale=0.25 SaveCurrent=no
+R:R_src v_src 0 R=50 Ohm
+
+; Branch 0: Reference input (0 ns delay, matched 50 Ohm)
+Amplifier:BUF_REF v_src v_ref_in S21=dbpolar(0,0) S11=0 S22=0 S12=0 Zref=50
+R:R_ref v_ref_in 0 R=50 Ohm
+
+; Branch 1: Board-Level 2-MMIC PCB-Cons12-3dB NGD standalone (-2.175 ns)
+Amplifier:BUF_NGD v_src v_ngd_in S21=dbpolar(0,0) S11=0 S22=0 S12=0 Zref=50
+DUT_NGD:X_NGD v_ngd_in v_ngd_out
+R:R_ngd v_ngd_out 0 R=50 Ohm
+
+; Branch 2: Co-Equalized PCB-Cons12 + Passive Bessel4 BPF Cascade
+Amplifier:BUF_CASC v_src v_casc_in S21=dbpolar(0,0) S11=0 S22=0 S12=0 Zref=50
+DUT_COEQ:X_COEQ v_casc_in v_casc_mid
+DUT_BES4:X_BES4 v_casc_mid v_casc_out
+R:R_casc v_casc_out 0 R=50 Ohm
+
+; Branch 3: Realistic Nonlinear PA + Cavity/Duplexer Positive Delay (+2.175 ns)
+Amplifier:BUF_PA v_src v_pa_in S21=dbpolar(0,0) S11=0 S22=0 S12=0 Zref=50
+Amplifier:PA_MAIN v_pa_in v_pa_out S21=dbpolar(18,0) S11=0 S22=0 S12=0 GainCompPower=34 GainComp=1 TOI=46 Psat=36 ReferToInput=0 NF=5.0 Zref=50
+TLIN:TL_DUP v_pa_out v_pa_del Z=50 Ohm E=2740.5000 F=3.5 GHz
+Amplifier:CPL_ATT v_pa_del v_pa_sample S21=dbpolar(-18,0) S11=0 S22=0 S12=0 Zref=50
+R:R_pa v_pa_sample 0 R=50 Ohm
+
+; Branch 4: Feedforward PA + Duplexer (+2.175 ns) cancelled by 2-MMIC PCB NGD (-2.175 ns)
+Amplifier:BUF_PA2 v_src v_pa2_in S21=dbpolar(0,0) S11=0 S22=0 S12=0 Zref=50
+Amplifier:PA_MAIN2 v_pa2_in v_pa2_out S21=dbpolar(18,0) S11=0 S22=0 S12=0 GainCompPower=34 GainComp=1 TOI=46 Psat=36 ReferToInput=0 NF=5.0 Zref=50
+TLIN:TL_DUP2 v_pa2_out v_pa2_del Z=50 Ohm E=2740.5000 F=3.5 GHz
+Amplifier:CPL_ATT2 v_pa2_del v_ff_in S21=dbpolar(-18,0) S11=0 S22=0 S12=0 Zref=50
+DUT_NGD:X_NGD_FF v_ff_in v_ff_out
+R:R_ff v_ff_out 0 R=50 Ohm
+
+; 1.0 ns Envelope time step (1 GHz Nyquist >> 80 MHz OBW, resolves 2.2 ns delay with <0.1 dB numerical error!)
+SweepPlan:EnvPlan Start=0 Stop=16 us Step=1.0 ns
+HB:Env1 Freq[1]=3.600 GHz Order[1]=1 SweepVar="time" SweepPlan="EnvPlan" EnvBandwidth=0.25 EnvFitType=3

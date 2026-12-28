@@ -1,0 +1,86 @@
+Options ResourceUsage=yes UseNutmegFormat=no EnableOptim=no Temp=16.85 TopDesignName="ads_hb_p1db"
+Pin_dBm = -30
+model SSub1 SSUB Er=3.66 B=1.524 mm T=0.035 mm Cond=5.8e7 TanD=0.0037 Rough=0.4 um
+
+define DUT_NGD_Hyb90 ( pin p_thru p_cpl p_iso )
+SBCLIN:C1 pin p_cpl p_iso p_thru W=0.3090 mm S=0.0982 mm L=12.8311 mm Subst="SSub1"
+end DUT_NGD_Hyb90
+
+define DUT_NGD_LoadS1 ( pin )
+CAPQ:C01 pin n1 C=0.328850 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L1 n1 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C1 n1 0 C=0.621680 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L2 n2 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C2 n2 0 C=0.951840 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R2 n2 0 R=144.260000 Ohm
+INDQ:L3 n3 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C3 n3 0 C=0.964260 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L4 n4 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C4 n4 0 C=0.912450 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L5 n5 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C5 n5 0 C=0.911640 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R5 n5 0 R=6434.350000 Ohm
+INDQ:L6 n6 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C6 n6 0 C=1.050960 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_2 n1 n2 C=0.211480 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_1_4 n1 n4 L=151.006250 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_1_6 n1 n6 L=34.087720 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_2_3 n2 n3 L=19.628630 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_4 n3 n4 C=0.129550 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_6 n3 n6 C=0.050990 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_4_5 n4 n5 L=155.747170 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_5_6 n5 n6 C=0.099980 pF Q=1000.0 F=3.496784 GHz Mode=1
+end DUT_NGD_LoadS1
+
+define DUT_NGD_LoadS2 ( pin )
+CAPQ:C01 pin n1 C=0.465410 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L1 n1 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C1 n1 0 C=0.120540 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L2 n2 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C2 n2 0 C=0.859170 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L3 n3 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C3 n3 0 C=0.597550 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L4 n4 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C4 n4 0 C=0.885080 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R4 n4 0 R=115.320000 Ohm
+INDQ:L5 n5 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C5 n5 0 C=1.416830 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L6 n6 0 L=2.000000 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C6 n6 0 C=0.821270 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_2 n1 n2 C=0.222700 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_4 n1 n4 C=0.169710 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_6 n1 n6 C=0.165400 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_2_3 n2 n3 C=0.071590 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_2_5 n2 n5 L=8.041870 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_4 n3 n4 C=0.244250 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_6 n3 n6 C=0.172220 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_4_5 n4 n5 L=8.917490 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_5_6 n5 n6 L=107.140350 nH Q=150.0 F=3.496784 GHz Mode=1
+end DUT_NGD_LoadS2
+
+define DUT_NGD_MMIC1 ( pin pout )
+Amplifier:AMP_CORE pin n_mid S21=dbpolar(20.676174,0) S11=polar(0.15849,-23) S22=polar(0.15849,-28) S12=polar(0.01259,-50) GainCompPower=22.00 GainComp=1 TOI=36.00 Psat=24.00 ReferToInput=0 NF=2.20 Zref=50
+TLIN:TL_pkg n_mid pout Z=50 Ohm E=50.4000 F=3.5 GHz
+end DUT_NGD_MMIC1
+
+define DUT_NGD_MMIC2 ( pin pout )
+Amplifier:AMP_CORE pin n_mid S21=dbpolar(21.810444,0) S11=polar(0.15849,-23) S22=polar(0.15849,-28) S12=polar(0.01259,-50) GainCompPower=22.00 GainComp=1 TOI=36.00 Psat=24.00 ReferToInput=0 NF=2.20 Zref=50
+TLIN:TL_pkg n_mid pout Z=50 Ohm E=50.4000 F=3.5 GHz
+end DUT_NGD_MMIC2
+
+define DUT_NGD ( pin pout )
+DUT_NGD_Hyb90:HYB1 pin h1_t h1_c h1_iso
+DUT_NGD_LoadS1:LD1A h1_t
+DUT_NGD_LoadS1:LD1B h1_c
+DUT_NGD_MMIC1:MMIC1 h1_iso n_mid
+DUT_NGD_Hyb90:HYB2 n_mid h2_t h2_c h2_iso
+DUT_NGD_LoadS2:LD2A h2_t
+DUT_NGD_LoadS2:LD2B h2_c
+DUT_NGD_MMIC2:MMIC2 h2_iso pout
+end DUT_NGD
+
+DUT_NGD:X1 n_in n_out
+Port:P1 n_in 0 Num=1 Z=50 Ohm P[1]=polar(dbmtow(Pin_dBm),0) Freq[1]=3.5 GHz
+Port:P2 n_out 0 Num=2 Z=50 Ohm
+SweepPlan:PwrPlan Start=-30 Stop=15 Step=1.5
+HB:HB1 Freq[1]=3.5 GHz Order[1]=5 SweepVar="Pin_dBm" SweepPlan="PwrPlan"

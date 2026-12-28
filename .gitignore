@@ -36,6 +36,11 @@ __pycache__/
 *.raw/
 *.psf/
 *.psfxl/
+*.ds
+*.wfm
+ads/signoff-data/parsed/ads_env_*.json
+ads/signoff-data/parsed/ads_mc_*.json
+ads/signoff-data/pcb_coupled_resonator_params.json
 *.log
 *.ic0
 *.fc

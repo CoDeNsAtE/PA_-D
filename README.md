@@ -35,6 +35,21 @@
    - 原生 Spectre `STB` 实测最差级相位裕度 **`PM = 65.5°`（保守）/ `58.6°`（激进）**、增益裕度 `20.2 / 17.1 dB`，与理论吻合 4 位有效数字；
    - 预畸变 + 级联顺序优化后，保守级联版实测通带起伏 **`1.04 dB`**（抵消 99% 延时）、带内 **IIP3 = `+26.3 dBm`** / **P1dB = `+9.6 dBm`** / 220 MHz 带外阻塞 P1dB = **`-13.2 dBm`**（比激进版高 30.2 dB），**常规 1%RC/2%L 免调蒙特卡洛（600 次实测）量产良率达 `100.0%`**！
 
+5. **前沿文献综述与零基础研究生入门指南**（[docs/reports/ngd_frontier_literature_review.md](docs/reports/ngd_frontier_literature_review.md) / [docs/reports/graduate_onboarding_guide.md](docs/reports/graduate_onboarding_guide.md)）
+   - 覆盖 1960–2026 年 36 篇核验文献（含 Kandic & Bridges 2011/2013/2021 $A^{3/4}$ Sallen-Key/2024/2025、Jeong 2002、Choi 2010 TMTT、Wu & Itoh 2014、Gómez-García 2021 等），构建完整研究脉络、物理推导、六大工程陷阱与四周上手路线图。
+6. **方案一：紧凑直接射频双 MMIC 架构（Virtuoso + Spectre 20.1.0 理想闭环验证）**（[docs/reports/scheme1_direct_rf_verification_report.md](docs/reports/scheme1_direct_rf_verification_report.md)）
+   - 彻底取消 12~16 颗高速运放、I/Q 混频器与本振 PLL，改用 **两节无源反射式 Brune GN-BSF + 物理 $\lambda/4$ 耦合线 90° 电桥 + 仅 2 颗 50 Ω 宽带 RF MMIC**；
+   - 在 `PA_NGD` 库新增 19 个 Cell（19/19 `schCheck` 0 Errors / 0 Warnings）：`Cons12` 实测 `NGD = -2.599 ns (±8.82%)`、`FOM = 0.8334`、`NF = 23.31 dB`、3.5 GHz 射频包络超前 `-2.560 ns`、级联无源 4 阶 Bessel BPF 后 300 MHz 5G NR OFDM 平均对消 **`29.41 dB`**；`Aggr16` 达 `FOM = 0.9404`（扣除电桥延时 `> 1.0`）。
+7. **Keysight ADS 2022 板级深度验证：无变压器折叠耦合谐振器 + 4 层 RO4350B + 导师真实 Wi-Fi 7 `.wfm` 前馈对消**（[docs/reports/ads_board_level_verification_report.md](docs/reports/ads_board_level_verification_report.md)）
+   - 提出**无变压器折叠耦合谐振器矩阵（Folded Coupling Matrix）**同伦综合方法，全部谐振电感统一为 `2.0 nH`（有限 $Q_u = 300/450$），彻底消除 Brune 理想变压器与 fF 级电容跨度；无源 Bessel4 BPF 亦去极端化为统一 `1.2 nH` 电容耦合结构；
+   - 揭示高 FOM 反射型 NGD 的“电桥隔离度陷阱”，升级为 ADS 精确标定的 **4 层 Rogers RO4350B 宽边耦合带状线 90° 电桥（`SSUB` + `SBCLIN`，`12.83 × 0.31 mm`，`|S11| = -52.2 dB`，隔离度 `-46.3 dB`）**，仅 2 颗商用 MMIC；
+   - ADS 2022 全栈签核：`PCB-Cons12` 实测 `NGD = -2.563 ns (±8.99%)`、`NF = 23.90 dB`、`min K(0.5–8 GHz) = 22.42`、`IP1dB = +15.0 dBm`、`IIP3 = +32.93 dBm`、`SFDR(80 MHz) = 69.3 dB`、级联 300 MHz OFDM 均消 **`24.29 dB`**；`PCB-Ultra16` 严格 `PB = 3.03 dB` 下达 **`FOM = 0.8822`**（传统极限的 `2.21×`）；
+   - **真实调制信号电路包络验证**：原生读取导师提供的 IEEE 802.11be (Wi-Fi 7) 80 MHz 256-QAM `.wfm` 波形，在 PA+双工器前馈对消环路中将 3.50 GHz 对消深度从无 NGD 的 `10.45 dB` 提升至 **`27.52 dB`（`+17.07 dB` 净增益）**，时域包络实测超前 `-1.88 ns`（相关性 `0.99915`）；并完成 200 次 ADS 蒙特卡洛良率分析。
+
+![ADS 2022 板级射频性能 6 联汇总图](docs/figures/ads_pcb_rf_performance.png)
+
+![ADS 2022 导师 Wi-Fi 7 80 MHz 256-QAM 电路包络与前馈对消 4 联图](docs/figures/ads_wifi7_wfm_cancellation.png)
+
 ![Cadence Spectre 真实硬件五维实测看板](docs/figures/spectre_real_hardware_dashboard.png)
 
 ![Cadence Spectre SP与瞬态实测验证](docs/figures/spectre_virtuoso_verification.png)
@@ -54,21 +69,30 @@ PA_-D/
 ├── docs/
 │   ├── reports/
 │   │   ├── PA_NGD_电路原理与研究思路入门手册.pdf # 15页零基础研究生图文入门与电路原理全解手册
+│   │   ├── ngd_frontier_literature_review.md  # 1960–2026 前沿文献综述（36篇核验文献）
+│   │   ├── graduate_onboarding_guide.md       # 零基础研究生入门与推导指南
 │   │   ├── red_blue_ngd_exploration.md        # 红蓝队8大路线对抗摸排报告
 │   │   ├── dual_version_ngd_proposals.md      # 保守版/激进版阶段一完整方案书
-│   │   └── virtuoso_spectre_verification_report.md # Cadence Virtuoso + Spectre 实测报告
+│   │   ├── virtuoso_spectre_verification_report.md # Cadence Virtuoso + Spectre 实测报告
+│   │   ├── nonideal_hardware_verification_report.md # 真实高速运放非理想硬件五维实测报告
+│   │   ├── scheme1_direct_rf_verification_report.md # 方案一双 MMIC 直接射频 Virtuoso 验证报告
+│   │   └── ads_board_level_verification_report.md   # Keysight ADS 2022 板级深度验证报告
 │   └── figures/
+│       ├── ads_pcb_rf_performance.png         # ADS 2022 板级6联汇总图（SP/GD/NF/K/HB/MC）
+│       ├── ads_wifi7_wfm_cancellation.png     # ADS 2022 导师 Wi-Fi 7 .wfm 包络超前与前馈对消图
+│       ├── spectre_scheme1_direct_rf_verification.png # 方案一双 MMIC Spectre 6联验证图
 │       ├── dual_version_ngd_performance.png   # 幅频/群时延/因果极限包络图
 │       ├── dual_version_ofdm_cancellation.png # 零极点图与300MHz 5G OFDM对消图
 │       └── spectre_virtuoso_verification.png  # Spectre SP 与瞬态高斯脉冲超前实测图
+├── ads/
+│   ├── netlists/                              # 12份 Keysight ADS 2022 板级仿真网表
+│   ├── run_all_ads.sh                         # 服务器无头批量执行与解析脚本
+│   └── signoff-data/                          # RO4350B 折叠耦合参数、SBCLIN S4P 与 ADS 签核数据
 ├── scripts/
+│   ├── ads/                                   # ADS 折叠耦合综合、精修、网表生成与分析脚本
 │   ├── docs/
 │   │   └── build_guide_pdf.py                 # 15页入门手册 PDF 可复现生成脚本（含矢量 SVG）
-│   └── theory/
-│       ├── synthesize_ngd.py                  # Hilbert-LP + Vector Fitting 综合引擎
-│       ├── finalize_plots.py                  # 无 Froissart 偶极子综合与 MC/OFDM 验证
-│       ├── polish_final_figs.py               # Bessel 联合均衡与最终图表生成脚本
-│       └── analyze_spectre_results.py         # Spectre s2p / psfascii 实测解析与画图
+│   └── theory/                                # 理论综合、方案一 Brune 综合与 Spectre 分析脚本
 ├── virtuoso/
 │   ├── skill/                                 # PA_NGD 建库 SKILL 脚本与 .cdsinit 模板
 │   └── spectre/                               # 导出网表、.s2p 与瞬态验证精简数据

@@ -1,0 +1,136 @@
+Options ResourceUsage=yes UseNutmegFormat=no EnableOptim=no Temp=16.85 TopDesignName="ads_mc_std_1p0pct"
+mc_Er = 3.66 stat{ gauss +/- 1.5% }
+mc_g1 = 20.676174 stat{ gauss +/- 0.400 }
+mc_g2 = 21.810444 stat{ gauss +/- 0.400 }
+mc_s1_C01 = 0.328850 stat{ gauss +/- 1.000% }
+mc_s1_L1 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s1_C1 = 0.621680 stat{ gauss +/- 1.000% }
+mc_s1_L2 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s1_C2 = 0.951840 stat{ gauss +/- 1.000% }
+mc_s1_R2 = 144.2600 stat{ gauss +/- 1.000% }
+mc_s1_L3 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s1_C3 = 0.964260 stat{ gauss +/- 1.000% }
+mc_s1_L4 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s1_C4 = 0.912450 stat{ gauss +/- 1.000% }
+mc_s1_L5 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s1_C5 = 0.911640 stat{ gauss +/- 1.000% }
+mc_s1_R5 = 6434.3500 stat{ gauss +/- 1.000% }
+mc_s1_L6 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s1_C6 = 1.050960 stat{ gauss +/- 1.000% }
+mc_s1_Cc_0 = 0.211480 stat{ gauss +/- 1.000% }
+mc_s1_Lc_1 = 151.006250 stat{ gauss +/- 1.000% }
+mc_s1_Lc_2 = 34.087720 stat{ gauss +/- 1.000% }
+mc_s1_Lc_3 = 19.628630 stat{ gauss +/- 1.000% }
+mc_s1_Cc_4 = 0.129550 stat{ gauss +/- 1.000% }
+mc_s1_Cc_5 = 0.050990 stat{ gauss +/- 1.000% }
+mc_s1_Lc_6 = 155.747170 stat{ gauss +/- 1.000% }
+mc_s1_Cc_7 = 0.099980 stat{ gauss +/- 1.000% }
+mc_s2_C01 = 0.465410 stat{ gauss +/- 1.000% }
+mc_s2_L1 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s2_C1 = 0.120540 stat{ gauss +/- 1.000% }
+mc_s2_L2 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s2_C2 = 0.859170 stat{ gauss +/- 1.000% }
+mc_s2_L3 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s2_C3 = 0.597550 stat{ gauss +/- 1.000% }
+mc_s2_L4 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s2_C4 = 0.885080 stat{ gauss +/- 1.000% }
+mc_s2_R4 = 115.3200 stat{ gauss +/- 1.000% }
+mc_s2_L5 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s2_C5 = 1.416830 stat{ gauss +/- 1.000% }
+mc_s2_L6 = 2.000000 stat{ gauss +/- 1.000% }
+mc_s2_C6 = 0.821270 stat{ gauss +/- 1.000% }
+mc_s2_Cc_0 = 0.222700 stat{ gauss +/- 1.000% }
+mc_s2_Cc_1 = 0.169710 stat{ gauss +/- 1.000% }
+mc_s2_Cc_2 = 0.165400 stat{ gauss +/- 1.000% }
+mc_s2_Cc_3 = 0.071590 stat{ gauss +/- 1.000% }
+mc_s2_Lc_4 = 8.041870 stat{ gauss +/- 1.000% }
+mc_s2_Cc_5 = 0.244250 stat{ gauss +/- 1.000% }
+mc_s2_Cc_6 = 0.172220 stat{ gauss +/- 1.000% }
+mc_s2_Lc_7 = 8.917490 stat{ gauss +/- 1.000% }
+mc_s2_Lc_8 = 107.140350 stat{ gauss +/- 1.000% }
+
+model SSub1 SSUB Er=mc_Er B=1.524 mm T=0.035 mm Cond=5.8e7 TanD=0.0037 Rough=0.4 um
+
+define DUT_NGD_Hyb90 ( pin p_thru p_cpl p_iso )
+SBCLIN:C1 pin p_cpl p_iso p_thru W=0.3090 mm S=0.0982 mm L=12.8311 mm Subst="SSub1"
+end DUT_NGD_Hyb90
+
+define DUT_NGD_LoadS1 ( pin )
+CAPQ:C01 pin n1 C=mc_s1_C01 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L1 n1 0 L=mc_s1_L1 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C1 n1 0 C=mc_s1_C1 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L2 n2 0 L=mc_s1_L2 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C2 n2 0 C=mc_s1_C2 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R2 n2 0 R=mc_s1_R2 Ohm
+INDQ:L3 n3 0 L=mc_s1_L3 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C3 n3 0 C=mc_s1_C3 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L4 n4 0 L=mc_s1_L4 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C4 n4 0 C=mc_s1_C4 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L5 n5 0 L=mc_s1_L5 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C5 n5 0 C=mc_s1_C5 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R5 n5 0 R=mc_s1_R5 Ohm
+INDQ:L6 n6 0 L=mc_s1_L6 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C6 n6 0 C=mc_s1_C6 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_2 n1 n2 C=mc_s1_Cc_0 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_1_4 n1 n4 L=mc_s1_Lc_1 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_1_6 n1 n6 L=mc_s1_Lc_2 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_2_3 n2 n3 L=mc_s1_Lc_3 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_4 n3 n4 C=mc_s1_Cc_4 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_6 n3 n6 C=mc_s1_Cc_5 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_4_5 n4 n5 L=mc_s1_Lc_6 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_5_6 n5 n6 C=mc_s1_Cc_7 pF Q=1000.0 F=3.496784 GHz Mode=1
+end DUT_NGD_LoadS1
+
+define DUT_NGD_LoadS2 ( pin )
+CAPQ:C01 pin n1 C=mc_s2_C01 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L1 n1 0 L=mc_s2_L1 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C1 n1 0 C=mc_s2_C1 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L2 n2 0 L=mc_s2_L2 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C2 n2 0 C=mc_s2_C2 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L3 n3 0 L=mc_s2_L3 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C3 n3 0 C=mc_s2_C3 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L4 n4 0 L=mc_s2_L4 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C4 n4 0 C=mc_s2_C4 pF Q=1000.0 F=3.496784 GHz Mode=1
+R:R4 n4 0 R=mc_s2_R4 Ohm
+INDQ:L5 n5 0 L=mc_s2_L5 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C5 n5 0 C=mc_s2_C5 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:L6 n6 0 L=mc_s2_L6 nH Q=300.0 F=3.496784 GHz Mode=1
+CAPQ:C6 n6 0 C=mc_s2_C6 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_2 n1 n2 C=mc_s2_Cc_0 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_4 n1 n4 C=mc_s2_Cc_1 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_1_6 n1 n6 C=mc_s2_Cc_2 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_2_3 n2 n3 C=mc_s2_Cc_3 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_2_5 n2 n5 L=mc_s2_Lc_4 nH Q=150.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_4 n3 n4 C=mc_s2_Cc_5 pF Q=1000.0 F=3.496784 GHz Mode=1
+CAPQ:Cc_3_6 n3 n6 C=mc_s2_Cc_6 pF Q=1000.0 F=3.496784 GHz Mode=1
+INDQ:Lc_4_5 n4 n5 L=mc_s2_Lc_7 nH Q=150.0 F=3.496784 GHz Mode=1
+INDQ:Lc_5_6 n5 n6 L=mc_s2_Lc_8 nH Q=150.0 F=3.496784 GHz Mode=1
+end DUT_NGD_LoadS2
+
+define DUT_NGD_MMIC1 ( pin pout )
+Amplifier:AMP_CORE pin n_mid S21=dbpolar(mc_g1,0) S11=polar(0.15849,-23) S22=polar(0.15849,-28) S12=polar(0.01259,-50) GainCompPower=22.00 GainComp=1 TOI=36.00 Psat=24.00 ReferToInput=0 NF=2.20 Zref=50
+TLIN:TL_pkg n_mid pout Z=50 Ohm E=50.4000 F=3.5 GHz
+end DUT_NGD_MMIC1
+
+define DUT_NGD_MMIC2 ( pin pout )
+Amplifier:AMP_CORE pin n_mid S21=dbpolar(mc_g2,0) S11=polar(0.15849,-23) S22=polar(0.15849,-28) S12=polar(0.01259,-50) GainCompPower=22.00 GainComp=1 TOI=36.00 Psat=24.00 ReferToInput=0 NF=2.20 Zref=50
+TLIN:TL_pkg n_mid pout Z=50 Ohm E=50.4000 F=3.5 GHz
+end DUT_NGD_MMIC2
+
+define DUT_NGD ( pin pout )
+DUT_NGD_Hyb90:HYB1 pin h1_t h1_c h1_iso
+DUT_NGD_LoadS1:LD1A h1_t
+DUT_NGD_LoadS1:LD1B h1_c
+DUT_NGD_MMIC1:MMIC1 h1_iso n_mid
+DUT_NGD_Hyb90:HYB2 n_mid h2_t h2_c h2_iso
+DUT_NGD_LoadS2:LD2A h2_t
+DUT_NGD_LoadS2:LD2B h2_c
+DUT_NGD_MMIC2:MMIC2 h2_iso pout
+end DUT_NGD
+
+DUT_NGD:X1 n_in n_out
+Port:P1 n_in 0 Num=1 Z=50 Ohm
+Port:P2 n_out 0 Num=2 Z=50 Ohm
+SweepPlan:SP_MC Start=3.0 GHz Stop=4.0 GHz Step=10 MHz
+S_Param:SP1 SweepVar="freq" SweepPlan="SP_MC" CalcS=yes CalcGroupDelay=yes GroupDelayAperture=1 MHz
+MonteCarlo:MC1 SimInstanceName[1]="SP1" NumIters=200 Seed=20261228 SaveSolns=yes SaveAllIterations=yes SaveRandVars=no
