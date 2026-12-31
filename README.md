@@ -45,6 +45,13 @@
    - 揭示高 FOM 反射型 NGD 的“电桥隔离度陷阱”，升级为 ADS 精确标定的 **4 层 Rogers RO4350B 宽边耦合带状线 90° 电桥（`SSUB` + `SBCLIN`，`12.83 × 0.31 mm`，`|S11| = -52.2 dB`，隔离度 `-46.3 dB`）**，仅 2 颗商用 MMIC；
    - ADS 2022 全栈签核：`PCB-Cons12` 实测 `NGD = -2.563 ns (±8.99%)`、`NF = 23.90 dB`、`min K(0.5–8 GHz) = 22.42`、`IP1dB = +15.0 dBm`、`IIP3 = +32.93 dBm`、`SFDR(80 MHz) = 69.3 dB`、级联 300 MHz OFDM 均消 **`24.29 dB`**；`PCB-Ultra16` 严格 `PB = 3.03 dB` 下达 **`FOM = 0.8822`**（传统极限的 `2.21×`）；
    - **真实调制信号电路包络验证**：原生读取导师提供的 IEEE 802.11be (Wi-Fi 7) 80 MHz 256-QAM `.wfm` 波形，在 PA+双工器前馈对消环路中将 3.50 GHz 对消深度从无 NGD 的 `10.45 dB` 提升至 **`27.52 dB`（`+17.07 dB` 净增益）**，时域包络实测超前 `-1.88 ns`（相关性 `0.99915`）；并完成 200 次 ADS 蒙特卡洛良率分析。
+8. **ADS 2022 图形化原理图一键建库 + Analog Canvas 教科书级重绘 + 全解图文手册**（[docs/reports/pa_ngd_architecture_guide.md](docs/reports/pa_ngd_architecture_guide.md)）
+   - 编写并编译验证 ADS 2022 AEL 一键建库脚本（[scripts/ads/gen_ads_ael_workspace.py](scripts/ads/gen_ads_ael_workspace.py) → [ads/build_pa_ngd_ads.ael](ads/build_pa_ngd_ads.ael)），可在 ADS GUI 中一键生成全部 21 个层次化原理图、自动符号与 4 套按 `F7` 即跑的测试台（`PA_NGD_wrk`）；
+   - 使用 [`cascode-ai/analog-canvas`](https://github.com/cascode-ai/analog-canvas) 无头 CLI 重绘 3 张 Razavi 教科书风格高清原理图（[SVG/PNG](docs/figures/analog_canvas/) 与可编辑工程 [project.icproj.json](docs/analog-canvas/pa-ngd/project.icproj.json)），并整理 5 份结构化 ADS 签核 CSV 数据表（`ads/signoff-data/csv/`）与 5 张通俗流程图，集成至全解图文手册。
+
+![2-MMIC 板级射频直通 NGD 核心架构原理图 (Analog Canvas)](docs/figures/analog_canvas/pcb_cons12_ngd_core.png)
+
+![6 谐振器无变压器折叠耦合负载原理图 (Analog Canvas)](docs/figures/analog_canvas/folded_load_cons12_s1.png)
 
 ![ADS 2022 板级射频性能 6 联汇总图](docs/figures/ads_pcb_rf_performance.png)
 
@@ -76,8 +83,11 @@ PA_-D/
 │   │   ├── virtuoso_spectre_verification_report.md # Cadence Virtuoso + Spectre 实测报告
 │   │   ├── nonideal_hardware_verification_report.md # 真实高速运放非理想硬件五维实测报告
 │   │   ├── scheme1_direct_rf_verification_report.md # 方案一双 MMIC 直接射频 Virtuoso 验证报告
-│   │   └── ads_board_level_verification_report.md   # Keysight ADS 2022 板级深度验证报告
+│   │   ├── ads_board_level_verification_report.md   # Keysight ADS 2022 板级深度验证报告
+│   │   └── pa_ngd_architecture_guide.md       # 2-MMIC 板级全解图文手册（5流程图 + Analog Canvas + ADS数据）
+│   ├── analog-canvas/pa-ngd/                  # Analog Canvas 可编辑层次化工程（project.icproj.json）
 │   └── figures/
+│       ├── analog_canvas/                     # Analog Canvas 重绘 3 张 Razavi 风格 SVG/PNG 原理图
 │       ├── ads_pcb_rf_performance.png         # ADS 2022 板级6联汇总图（SP/GD/NF/K/HB/MC）
 │       ├── ads_wifi7_wfm_cancellation.png     # ADS 2022 导师 Wi-Fi 7 .wfm 包络超前与前馈对消图
 │       ├── spectre_scheme1_direct_rf_verification.png # 方案一双 MMIC Spectre 6联验证图
@@ -85,9 +95,10 @@ PA_-D/
 │       ├── dual_version_ofdm_cancellation.png # 零极点图与300MHz 5G OFDM对消图
 │       └── spectre_virtuoso_verification.png  # Spectre SP 与瞬态高斯脉冲超前实测图
 ├── ads/
+│   ├── build_pa_ngd_ads.ael                   # ADS 2022 GUI 一键建库 AEL 脚本（21 Cell + 4 Testbench）
 │   ├── netlists/                              # 12份 Keysight ADS 2022 板级仿真网表
 │   ├── run_all_ads.sh                         # 服务器无头批量执行与解析脚本
-│   └── signoff-data/                          # RO4350B 折叠耦合参数、SBCLIN S4P 与 ADS 签核数据
+│   └── signoff-data/                          # RO4350B 折叠耦合参数、SBCLIN S4P、ADS 签核汇总与 csv/ 精简数据表
 ├── scripts/
 │   ├── ads/                                   # ADS 折叠耦合综合、精修、网表生成与分析脚本
 │   ├── docs/
